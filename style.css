@@ -428,3 +428,74 @@
   .table-wrap table { display: table; margin: 0; min-width: 480px; }
   .prose pre, .prose code { white-space: pre-wrap; word-break: break-word; }
   @media (max-width: 640px) { #diary-track { margin-right: 0; } }
+
+  /* Plain, everyday type: Inter everywhere; original colours kept */
+  :root {
+    --serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body { font-size: 17px; line-height: 1.6; }
+  h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  h2, .prose h2 { font-weight: 600; letter-spacing: -0.01em; font-size: 30px; }
+  .prose h2 { font-size: 25px; }
+  .page-head h1 { font-weight: 700; }
+  .subhead, .diary h3 { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .tag, .ptag, .tile-meta, .carousel-count, .swipe-hint, .exp-when, .when, .tl-date, .prop-k, .key, .plus { letter-spacing: 0; }
+  .key { font-weight: 500; }
+  .tile-title, .card h3, .role h3 { font-weight: 600; }
+
+  /* ---------- Clean outline + grid paper ---------- */
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, rgba(43, 38, 51, .055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43, 38, 51, .055) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background-image: linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px); }
+  }
+  nav, .tabs { background: transparent; }
+  .tabs { background: var(--bg); }
+
+  /* one card style everywhere: thin dark outline, small corners, no shadow */
+  .card, .tile, .do-tile, .how-card, .exp-row, .about-tile, .role, .skills > div, .props, .fun-skills,
+  #diary-track .diary-card, #dream-track .diary-card, .page-cover {
+    border: 1.5px solid var(--ink) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    background: var(--card);
+  }
+  .fun-skills { background: var(--card) !important; }
+  .card::before { display: none; }
+  .card-cover { border-bottom: 1.5px solid var(--ink); margin: -22px -22px 6px; border-radius: 6px 6px 0 0; }
+
+  /* no lifting or tilting: hover just tints the card */
+  .card:hover, .tile:hover, .exp-row:hover, .about-tile:hover, .do-tile:hover, .how-card:hover,
+  #diary-track .diary-card, #diary-track .diary-card:not(.is-active), #diary-track .diary-card:nth-child(even):not(.is-active),
+  #diary-track .diary-card.is-active, #diary-track .diary-card:hover, #dream-track .diary-card:not(.is-active) {
+    transform: none !important; opacity: 1 !important;
+  }
+  .card:hover, .tile:hover, .exp-row:hover, .about-tile:hover { background: #FBF9FF; }
+  #diary-track .diary-card, #dream-track .diary-card { background: var(--card) !important; }
+  #diary-track .diary-card.is-active, #dream-track .diary-card.is-active { border-color: var(--purple) !important; }
+
+  /* buttons: dark filled primary, outlined secondary, small corners */
+  .btn { border-radius: 6px !important; box-shadow: none !important; transform: none !important; }
+  .btn.primary { background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); }
+  .btn.primary:hover { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .btn.pink, .btn.teal, .btn:not(.primary):not(.pink):not(.teal) { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn.pink:hover, .btn.teal:hover, .btn:not(.primary):not(.pink):not(.teal):hover { background: var(--ink); color: var(--bg); }
+  .links a, .proof a { border-radius: 6px !important; background: transparent !important; color: var(--ink) !important; border: 1.5px solid var(--ink); }
+  .links a:first-child { background: var(--ink) !important; color: var(--bg) !important; }
+  .back { border-radius: 6px; background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+  .tab { border-radius: 6px; border: 1.5px solid var(--ink); color: var(--ink); background: var(--card); }
+  .tab[aria-selected="true"], .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .tab .count, .tab[aria-selected="true"] .count { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 4px; }
+  .arrow { border-radius: 6px; border-color: var(--ink); color: var(--ink); }
+  .arrow:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
+  .story-bars .bar.done, .story-bars .bar.now { background: var(--ink); }
+  .tag, .ptag, .sticker, .tile-meta { border-radius: 4px; }
+  .exp-row:nth-child(n) { border-left-width: 1.5px !important; }
+  .about-tile { border-left-width: 1.5px !important; }
