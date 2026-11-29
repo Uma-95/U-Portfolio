@@ -245,5 +245,6 @@ document.addEventListener("click", function (e) {
   setTimeout(function () { a.textContent = label; }, 2500);
 });
 </script>
+<script id="card-click">document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c||e.target.closest("a,button"))return;var a=c.querySelector("a.stretch");if(a)a.click();});</script>
 </body>
 </html>

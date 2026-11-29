@@ -514,3 +514,32 @@
   .btn.primary:hover, .links a:first-child:hover, .card:hover .links a:first-child {
     background: var(--purple) !important; border-color: var(--purple) !important; color: #fff !important;
   }
+
+  /* Project pages: cover and details side by side, same height */
+  .proj-meta { margin: 0 0 28px; }
+  .proj-meta .props { max-width: none; margin: 0; }
+  .proj-meta .page-cover { display: block; margin: 0; }
+  .proj-meta.has-cover { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .proj-meta.has-cover .page-cover { height: 100%; min-height: 220px; }
+  .proj-meta.has-cover .page-cover img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover; object-position: top center; }
+  @media (max-width: 720px) {
+    .proj-meta.has-cover { grid-template-columns: 1fr; }
+    .proj-meta.has-cover .page-cover { height: 220px; }
+  }
+  /* show the whole image; a soft blurred copy of it fills any gap, so there's no plain white space */
+  .proj-meta.has-cover .page-cover { position: relative; overflow: hidden; background: #F3F0EA; }
+  .proj-meta.has-cover .page-cover::before { content: ""; position: absolute; inset: -24px; background: var(--cover) center / cover no-repeat; filter: blur(18px) saturate(1.05); opacity: .6; }
+  .proj-meta.has-cover .page-cover img { position: relative; object-fit: contain !important; object-position: center !important; }
+
+  /* Cards open on one click: a hover filter used to shrink the clickable area, so it's gone */
+  .links a:hover, .links a.stretch:hover { filter: none !important; transform: none !important; }
+
+  /* Case studies: every section is a card */
+  .prose.case { max-width: none; }
+  .content-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; padding: 22px 26px; margin: 0 0 18px; }
+  .content-card > :first-child { margin-top: 0; }
+  .content-card > :last-child { margin-bottom: 0; }
+  .content-card p, .content-card li { max-width: 75ch; }
+  .content-card .callout { background: none !important; border: 0 !important; padding: 0 !important; margin: 10px 0; }
+  .content-card .callout .callout { margin-left: 0; }
+  @media (max-width: 640px) { .content-card { padding: 18px 16px; } }
