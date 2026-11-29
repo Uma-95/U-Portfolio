@@ -499,3 +499,18 @@
   .tag, .ptag, .sticker, .tile-meta { border-radius: 4px; }
   .exp-row:nth-child(n) { border-left-width: 1.5px !important; }
   .about-tile { border-left-width: 1.5px !important; }
+
+  /* Project cover: the frame hugs the image, so there's no empty white space beside it */
+  .page-cover { display: inline-block; max-width: 100%; max-height: none; line-height: 0; margin: 0 0 22px; overflow: hidden; }
+  .page-cover img { width: auto !important; height: auto !important; max-width: 100%; max-height: 340px !important; object-fit: contain; background: none !important; display: block; }
+
+  /* One hover rule for every button on the site:
+     outlined buttons fill with ink, dark buttons turn purple */
+  .btn, .links a, .proof a, .back, .tab, .arrow { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  .btn:not(.primary):hover, .links a:not(:first-child):hover, .proof a:hover, .back:hover,
+  .tab:not([aria-selected="true"]):not([aria-pressed="true"]):hover, .arrow:hover:not(:disabled) {
+    background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important;
+  }
+  .btn.primary:hover, .links a:first-child:hover, .card:hover .links a:first-child {
+    background: var(--purple) !important; border-color: var(--purple) !important; color: #fff !important;
+  }
